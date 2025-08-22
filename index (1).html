@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GemHive - Platform AI Trading Terdepan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-bg: #0a0a0a;
+            --secondary-bg: #111111;
+            --accent-navy: #0a2647;
+            --accent-green: #2ea44f;
+            --accent-glow: #00ff8c;
+            --text-color: #f1faee;
+            --card-bg: #1d1d1d;
+            --border-radius: 10px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(14, 46, 71, 0.03) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(46, 164, 79, 0.03) 0%, transparent 20%);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
+            border-bottom: 1px solid rgba(46, 164, 79, 0.1);
+        }
+
+        .logo {
+            width: 160px;
+            height: auto;
+            filter: drop-shadow(0 0 5px rgba(46, 164, 79, 0.5));
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .language-selector {
+            position: relative;
+            display: inline-block;
+        }
+
+        .language-btn {
+            background: linear-gradient(145deg, var(--accent-navy), #134074);
+            color: var(--text-color);
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .language-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: var(--secondary-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            width: 180px;
+            z-index: 1001;
+            display: none;
+            overflow: hidden;
+            border: 1px solid rgba(46, 164, 79, 0.2);
+        }
+
+        .language-dropdown.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .language-option {
+            padding: 0.8rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .language-option:hover {
+            background: linear-gradient(90deg, rgba(46, 164, 79, 0.2), transparent);
+        }
+
+        .hamburger {
+            background: linear-gradient(145deg, var(--accent-navy), #134074);
+            border: none;
+            color: var(--text-color);
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 0.6rem 0.9rem;
+            border-radius: 50%;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hamburger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+            color: var(--accent-glow);
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(to bottom, var(--accent-navy), #0d3b66);
+            z-index: 1002;
+            padding: 2rem;
+            transition: var(--transition);
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.show {
+            right: 0;
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-menu:hover {
+            color: var(--accent-glow);
+        }
+
+        .menu-items {
+            margin-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .menu-item {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .menu-item i {
+            font-size: 1.1rem;
+            color: var(--accent-glow);
+        }
+
+        .menu-item:hover {
+            background: rgba(46, 164, 79, 0.2);
+            transform: translateX(5px);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1001;
+            display: none;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            background: linear-gradient(to bottom, var(--primary-bg), var(--secondary-bg));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(46, 164, 79, 0.05) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 1.2rem;
+            background: linear-gradient(45deg, var(--accent-green), var(--accent-glow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(0, 255, 140, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: #ccc;
+        }
+
+        .countdown {
+            background: linear-gradient(145deg, var(--accent-navy), #0d3b66);
+            padding: 1.8rem;
+            border-radius: var(--border-radius);
+            max-width: 600px;
+            margin: 2.5rem auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(46, 164, 79, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .countdown::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to right, transparent, rgba(46, 164, 79, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        .countdown-title {
+            color: var(--accent-glow);
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(0, 255, 140, 0.5);
+        }
+
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .countdown-unit {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            min-width: 70px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(46, 164, 79, 0.2);
+        }
+
+        .countdown-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-glow);
+            text-shadow: 0 0 10px rgba(0, 255, 140, 0.5);
+        }
+
+        .countdown-label {
+            font-size: 0.75rem;
+            color: #ccc;
+            margin-top: 0.3rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--accent-green), var(--accent-glow));
+            color: white;
+            padding: 1rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 2rem;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 1.8rem;
+            color: var(--accent-glow);
+            position: relative;
+            padding-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(45deg, var(--accent-green), var(--accent-glow));
+            border-radius: 3px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .about-text {
+            padding: 0;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 576px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 992px) {
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 1.8rem;
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(46, 164, 79, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-green), var(--accent-glow));
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .feature-card:hover::before {
+            width: 6px;
+        }
+
+        .feature-icon {
+            font-size: 1.8rem;
+            color: var(--accent-glow);
+            flex-shrink: 0;
+            filter: drop-shadow(0 0 8px rgba(0, 255, 140, 0.4));
+            background: linear-gradient(145deg, var(--accent-navy), #0d3b66);
+            padding: 0.8rem;
+            border-radius: 12px;
+        }
+
+        .feature-content h3 {
+            margin-bottom: 0.6rem;
+            color: var(--accent-glow);
+            font-size: 1.1rem;
+        }
+
+        .feature-content p {
+            font-size: 0.9rem;
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(46, 164, 79, 0.1);
+        }
+
+        th, td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(46, 164, 79, 0.1);
+            font-size: 0.95rem;
+        }
+
+        th {
+            background: linear-gradient(145deg, var(--accent-navy), #0d3b66);
+            color: var(--accent-glow);
+            font-weight: 600;
+            text-shadow: 0 0 5px rgba(0, 255, 140, 0.3);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: rgba(46, 164, 79, 0.05);
+        }
+
+        /* AI Trading Section */
+        .ai-trading-content {
+            text-align: center;
+            padding: 0;
+        }
+
+        .ai-trading-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* Referral Section */
+        .referral-text {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .referral-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* Note Section */
+        .note-text {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .note-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            margin-top: 2.5rem;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            margin-bottom: 1.2rem;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(46, 164, 79, 0.1);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            background: linear-gradient(145deg, var(--accent-navy), #0d3b66);
+            font-size: 1rem;
+        }
+
+        .faq-question i {
+            transition: var(--transition);
+            color: var(--accent-glow);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .faq-answer.show {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+
+        /* Final CTA Section */
+        .final-cta {
+            text-align: center;
+            margin-top: 2.5rem;
+        }
+
+        .final-cta p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to bottom, var(--accent-navy), #0a2647);
+            padding: 3.5rem 2rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(46, 164, 79, 0.2);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .social-link {
+            color: var(--text-color);
+            font-size: 1.8rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            color: var(--accent-glow);
+            transform: translateY(-5px);
+        }
+
+        .contract-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-glow);
+            text-decoration: none;
+            margin-bottom: 1.8rem;
+            transition: var(--transition);
+            font-size: 1.8rem;
+        }
+
+        .contract-link:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            header {
+                padding: 0.8rem 1.5rem;
+            }
+            
+            .logo {
+                width: 140px;
+            }
+            
+            .hero {
+                padding: 7rem 1.5rem 3rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .countdown-unit {
+                min-width: 60px;
+                padding: 0.8rem;
+            }
+            
+            .countdown-value {
+                font-size: 1.5rem;
+            }
+            
+            section {
+                padding: 3rem 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+                margin-bottom: 2.5rem;
+            }
+            
+            .feature-card {
+                padding: 1.5rem;
+            }
+            
+            .feature-icon {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .language-btn span {
+                display: none;
+            }
+            
+            .countdown-timer {
+                gap: 0.5rem;
+            }
+            
+            .countdown-unit {
+                min-width: 50px;
+                padding: 0.6rem;
+            }
+            
+            .countdown-value {
+                font-size: 1.3rem;
+            }
+            
+            .countdown-label {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <img src="https://files.catbox.moe/ra4wvg.png" alt="GemHive Logo" class="logo">
+        
+        <div class="nav-right">
+            <div class="language-selector">
+                <button class="language-btn">
+                    <img src="https://flagcdn.com/w40/id.png" srcset="https://flagcdn.com/w80/id.png 2x" width="20" alt="Indonesia">
+                    <span>Indonesia</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="language-dropdown">
+                    <div class="language-option" data-lang="en">
+                        <img src="https://flagcdn.com/w40/gb.png" srcset="https://flagcdn.com/w80/gb.png 2x" width="20" alt="English">
+                        <span>English</span>
+                    </div>
+                    <div class="language-option" data-lang="id">
+                        <img src="https://flagcdn.com/w40/id.png" srcset="https://flagcdn.com/w80/id.png 2x" width="20" alt="Indonesia">
+                        <span>Indonesia</span>
+                    </div>
+                    <div class="language-option" data-lang="es">
+                        <img src="https://flagcdn.com/w40/es.png" srcset="https://flagcdn.com/w80/es.png 2x" width="20" alt="Spanish">
+                        <span>Español</span>
+                    </div>
+                    <div class="language-option" data-lang="fr">
+                        <img src="https://flagcdn.com/w40/fr.png" srcset="https://flagcdn.com/w80/fr.png 2x" width="20" alt="French">
+                        <span>Français</span>
+                    </div>
+                    <div class="language-option" data-lang="hi">
+                        <img src="https://flagcdn.com/w40/in.png" srcset="https://flagcdn.com/w80/in.png 2x" width="20" alt="Hindi">
+                        <span>हिन्दी</span>
+                    </div>
+                    <div class="language-option" data-lang="ur">
+                        <img src="https://flagcdn.com/w40/pk.png" srcset="https://flagcdn.com/w80/pk.png 2x" width="20" alt="Urdu">
+                        <span>اردو</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <button class="close-menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="menu-items">
+            <a href="#hero" class="menu-item">
+                <i class="fas fa-home"></i>
+                <span data-translate="menu-home">Beranda</span>
+            </a>
+            <a href="#about" class="menu-item">
+                <i class="fas fa-info-circle"></i>
+                <span data-translate="menu-about">Tentang GemHive</span>
+            </a>
+            <a href="#features" class="menu-item">
+                <i class="fas fa-star"></i>
+                <span data-translate="menu-features">Keunggulan</span>
+            </a>
+            <a href="#plans" class="menu-item">
+                <i class="fas fa-chart-line"></i>
+                <span data-translate="menu-plans">Plan ROI</span>
+            </a>
+            <a href="#ai-trading" class="menu-item">
+                <i class="fas fa-robot"></i>
+                <span data-translate="menu-ai">AI Trading</span>
+            </a>
+            <a href="#referral" class="menu-item">
+                <i class="fas fa-users"></i>
+                <span data-translate="menu-referral">Referral</span>
+            </a>
+            <a href="#milestone" class="menu-item">
+                <i class="fas fa-trophy"></i>
+                <span data-translate="menu-milestone">Bonus Milestone</span>
+            </a>
+            <a href="#fee" class="menu-item">
+                <i class="fas fa-lock"></i>
+                <span data-translate="menu-fee">Fee & Keamanan</span>
+            </a>
+            <a href="#how-to-join" class="menu-item">
+                <i class="fas fa-sign-in-alt"></i>
+                <span data-translate="menu-join">Cara Bergabung</span>
+            </a>
+            <a href="#faq" class="menu-item">
+                <i class="fas fa-question-circle"></i>
+                <span data-translate="menu-faq">FAQ</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <h1 data-translate="hero-title">Biarkan Uang Bekerja Untuk Anda – Profit Harian Hingga 2.4%</h1>
+        <p data-translate="hero-text">Dengan kecanggihan AI Trading & Smart Contract, GemHive mengubah BNB Anda menjadi mesin penghasil uang otomatis 24 jam sehari – tanpa campur tangan admin, tanpa drama, hanya profit yang terus mengalir.</p>
+        
+        <div class="countdown">
+            <div class="countdown-title" data-translate="countdown-title">PELUNCURAN GLOBAL</div>
+            <div class="countdown-timer">
+                <div class="countdown-unit">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label" data-translate="countdown-days">Hari</div>
+                </div>
+                <div class="countdown-unit">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label" data-translate="countdown-hours">Jam</div>
+                </div>
+                <div class="countdown-unit">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label" data-translate="countdown-minutes">Menit</div>
+                </div>
+                <div class="countdown-unit">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label" data-translate="countdown-seconds">Detik</div>
+                </div>
+            </div>
+        </div>
+        
+        <a href="https://t.me/GemHiveAI" class="cta-button" data-translate="cta-button">Gabung Sekarang</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2 class="section-title" data-translate="about-title">APA ITU GEMHIVE</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p data-translate="about-text-1">GemHive adalah ekosistem DeFi modern yang dirancang khusus untuk siapa saja yang ingin menikmati passive income tanpa ribet.</p>
+                <p data-translate="about-text-2">Berbasis Artificial Intelligence dan kontrak pintar di jaringan BNB Smart Chain, GemHive menawarkan profit HARFIAH setiap detik — hingga 2,4% per hari — langsung ke dompet Anda.</p>
+                <p data-translate="about-text-3">Tidak perlu pengalaman trading. Tidak perlu ahli blockchain. Anda hanya menaruh BNB, pilih plan, dan biarkan sistem kami bekerja 24/7 untuk Anda.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2 class="section-title" data-translate="features-title">KEUNGGULAN GEMHIVE</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-translate="feature-1-title">ROI Harian hingga 2.4%</h3>
+                    <p data-translate="feature-1-desc">Lebih tinggi dari staking atau bank manapun</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-translate="feature-2-title">AI Trading System</h3>
+                    <p data-translate="feature-2-desc">Algoritma cerdas bekerja sepanjang hari memutar modal</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-file-contract"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-translate="feature-3-title">Kontrak Smart-Contract 100% On-Chain</h3>
+                    <p data-translate="feature-3-desc">Anti manipulasi, tanpa admin</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-translate="feature-4-title">Minimal Modal 0,01 BNB</h3>
+                    <p data-translate="feature-4-desc">Bisa dimulai siapa saja</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-translate="feature-5-title">Referral 20 Level</h3>
+                    <p data-translate="feature-5-desc">Komisi besar + mengalir tanpa batas</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-translate="feature-6-title">Manual Reinvest</h3>
+                    <p data-translate="feature-6-desc">Bisa gandakan profit tanpa reset waktu lock</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-translate="feature-7-title">Bonus Team Milestone</h3>
+                    <p data-translate="feature-7-desc">Penghargaan hingga 0,560 BNB hanya dari pertumbuhan tim</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plans Section -->
+    <section id="plans" class="plans">
+        <h2 class="section-title" data-translate="plans-title">PLAN ROI GEMHIVE</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-translate="plans-col1">Plan</th>
+                        <th data-translate="plans-col2">ROI Harian</th>
+                        <th data-translate="plans-col3">Durasi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Plan 1</td>
+                        <td>0.8% / hari</td>
+                        <td>7 hari</td>
+                    </tr>
+                    <tr>
+                        <td>Plan 2</td>
+                        <td>1% / hari</td>
+                        <td>14 hari</td>
+                    </tr>
+                    <tr>
+                        <td>Plan 3</td>
+                        <td>1.2% / hari</td>
+                        <td>30 hari</td>
+                    </tr>
+                    <tr>
+                        <td>Plan 4</td>
+                        <td>1.4% / hari</td>
+                        <td>60 hari</td>
+                    </tr>
+                    <tr>
+                        <td>Plan 5</td>
+                        <td>1.6% / hari</td>
+                        <td>90 hari</td>
+                    </tr>
+                    <tr>
+                        <td>Plan 6</td>
+                        <td>1.8% / hari</td>
+                        <td>120 hari</td>
+                    </tr>
+                    <tr>
+                        <td>Plan 7</td>
+                        <td>2.2% / hari</td>
+                        <td>150 hari</td>
+                    </tr>
+                    <tr>
+                        <td>Plan 8</td>
+                        <td>2.4% / hari</td>
+                        <td>180 hari</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- AI Trading Section -->
+    <section id="ai-trading" class="ai-trading">
+        <h2 class="section-title" data-translate="ai-title">AI TRADING ENGINE</h2>
+        <div class="ai-trading-content">
+            <p data-translate="ai-text-1">GemHive bukan sekadar staking. Uang Anda benar-benar diputar oleh AI Trading. Algoritma kami menganalisis market crypto 24 jam, melakukan buy & sell otomatis, dan keuntungan yang dihasilkan langsung didistribusikan via smart contract.</p>
+            <p data-translate="ai-text-2">Hasil real, tanpa human error, tanpa admin manual.</p>
+        </div>
+    </section>
+
+    <!-- Referral Section -->
+    <section id="referral" class="referral">
+        <h2 class="section-title" data-translate="referral-title">REFERRAL 20 LEVEL – BONUS BERLAPIS</h2>
+        <div class="referral-text">
+            <p data-translate="referral-text">GemHive membuka peluang bagi Anda untuk membangun kerajaan finansial melalui jaringan.</p>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-translate="referral-col1">Level</th>
+                        <th data-translate="referral-col2">Komisi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Level 1</td>
+                        <td>20%</td>
+                    </tr>
+                    <tr>
+                        <td>Level 2</td>
+                        <td>10%</td>
+                    </tr>
+                    <tr>
+                        <td>Level 3–7</td>
+                        <td>5%</td>
+                    </tr>
+                    <tr>
+                        <td>Level 8–10</td>
+                        <td>3%</td>
+                    </tr>
+                    <tr>
+                        <td>Level 11–17</td>
+                        <td>1%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="note-text">
+            <p data-translate="referral-note"><strong>Catatan Penting:</strong> Anda hanya mendapat komisi saat tim Anda melakukan WITHDRAW profit. Artinya tidak ada bonus semu, tidak ada skim deposit, hanya pembagian keuntungan nyata dari hasil trading AI.</p>
+        </div>
+    </section>
+
+    <!-- Milestone Section -->
+    <section id="milestone" class="milestone">
+        <h2 class="section-title" data-translate="milestone-title">MILESTONE TEAM BONUS</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-translate="milestone-col1">Level</th>
+                        <th data-translate="milestone-col2">Kriteria</th>
+                        <th data-translate="milestone-col3">Bonus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Level 1</td>
+                        <td>Level 1-2 masing-masing 20 anggota</td>
+                        <td>0.024 BNB</td>
+                    </tr>
+                    <tr>
+                        <td>Level 2</td>
+                        <td>Level 1-4 masing-masing 40 anggota</td>
+                        <td>0.048 BNB</td>
+                    </tr>
+                    <tr>
+                        <td>Level 3</td>
+                        <td>Level 1-6 masing-masing 50 anggota</td>
+                        <td>0.080 BNB</td>
+                    </tr>
+                    <tr>
+                        <td>Level 4</td>
+                        <td>Level 1-8 masing-masing 60 anggota</td>
+                        <td>0.12 BNB</td>
+                    </tr>
+                    <tr>
+                        <td>Level 5</td>
+                        <td>Level 1-10 masing-masing 70 anggota</td>
+                        <td>0.168 BNB</td>
+                    </tr>
+                    <tr>
+                        <td>Level 6</td>
+                        <td>Level 1-12 masing-masing 80 anggota</td>
+                        <td>0.224 BNB</td>
+                    </tr>
+                    <tr>
+                        <td>Level 7</td>
+                        <td>Level 1-14 masing-masing 90 anggota</td>
+                        <td>0.228 BNB</td>
+                    </tr>
+                    <tr>
+                        <td>Level 8</td>
+                        <td>Level 1-16 masing-masing 100 anggota</td>
+                        <td>0.360 BNB</td>
+                    </tr>
+                    <tr>
+                        <td>Level 9</td>
+                        <td>Level 1-18 masing-masing 120 anggota</td>
+                        <td>0.440 BNB</td>
+                    </tr>
+                    <tr>
+                        <td>Level 10</td>
+                        <td>Level 1-20 masing-masing 150 anggota</td>
+                        <td>0.560 BNB</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Fee & Security Section -->
+    <section id="fee" class="fee">
+        <h2 class="section-title" data-translate="fee-title">FEE & KEAMANAN</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-translate="fee-1-title">11% fee deposit</h3>
+                    <p data-translate="fee-1-desc">Dialokasikan untuk pengembangan, server AI, & branding</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-sync"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-translate="fee-2-title">11% fee reinvest</h3>
+                    <p data-translate="fee-2-desc">Menjaga algoritma tetap aktif dan sustainable</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-translate="fee-3-title">Smart Contract permanen</h3>
+                    <p data-translate="fee-3-desc">No owner, no manual control</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-translate="fee-4-title">Bisa dicek langsung via BscScan</h3>
+                    <p data-translate="fee-4-desc">Full transparansi on-chain</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Join Section -->
+    <section id="how-to-join" class="how-to-join">
+        <h2 class="section-title" data-translate="join-title">CARA BERGABUNG</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-translate="join-1-title">1. Hubungkan Wallet</h3>
+                    <p data-translate="join-1-desc">MetaMask / Trust Wallet</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-box-open"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-translate="join-2-title">2. Pilih Plan & Deposit</h3>
+                    <p data-translate="join-2-desc">Mulai 0,01 BNB</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-translate="join-3-title">3. Profit mengalir setiap hari</h3>
+                    <p data-translate="join-3-desc">Otomatis 24/7</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 data-translate="join-4-title">4. Withdraw kapan saja</h3>
+                    <p data-translate="join-4-desc">Tarik modal setelah masa lock selesai</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+        <h2 class="section-title" data-translate="faq-title">FAQ UTAMA</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span data-translate="faq-1-question">Apa itu GemHive?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p data-translate="faq-1-answer">GemHive adalah platform AI Trading berbasis smart contract di jaringan BNB Smart Chain yang memberikan profit harian otomatis hingga 2,4% per hari. Semua berjalan otomatis tanpa admin.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span data-translate="faq-2-question">Dari mana profit harian berasal?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p data-translate="faq-2-answer">Profit berasal dari aktivitas AI Trading di market crypto yang dikelola otomatis, serta dari sistem reinvest berkala di dalam kontrak pintar.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span data-translate="faq-3-question">Apakah modal bisa ditarik kembali sebelum durasi plan berakhir?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p data-translate="faq-3-answer">Ya, modal bisa ditarik sebelum masa lock selesai namun akan dikenakan penalty sebesar 40% dari modal. Potongan penalty dialokasikan untuk: 25% dikembalikan ke TVL (Total Value Locked) dan 15% untuk pengembangan, server AI, dan operasional branding. Jika Anda ingin menarik modal tanpa potongan, tunggu masa lock plan selesai sesuai durasi.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span data-translate="faq-4-question">Apakah modal bisa ditarik kembali setelah masa lock selesai?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p data-translate="faq-4-answer">Ya. Setelah plan berakhir (7–180 hari, tergantung plan), modal bisa ditarik penuh beserta profit total.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span data-translate="faq-5-question">Apakah profit bisa diklaim setiap hari?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p data-translate="faq-5-answer">Bisa. Profit dihitung per detik dan bisa diklaim kapan pun, tanpa harus menunggu masa plan selesai.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span data-translate="faq-6-question">Dari mana bonus referral saya dibayarkan?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p data-translate="faq-6-answer">Bonus referral diberikan saat tim Anda melakukan withdraw profit. Artinya Anda mendapat komisi dari hasil nyata, bukan dari deposit downline.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span data-translate="faq-7-question">Berapa minimal deposit?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p data-translate="faq-7-answer">Minimal deposit hanya 0,01 BNB – sangat terjangkau untuk pemula hingga investor serius.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span data-translate="faq-8-question">Apakah sistem ini aman dan transparan?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p data-translate="faq-8-answer">Ya. Semua dana dan transaksi berada di smart contract permanen dan bisa dicek di BscScan. Tidak ada admin yang bisa mengambil dana investor.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span data-translate="faq-9-question">Apakah ini cocok untuk pemula crypto?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p data-translate="faq-9-answer">Sangat cocok. Semua proses otomatis – cukup konek wallet, deposit, dan biarkan sistem AI bekerja.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span data-translate="faq-10-question">Apakah ini ponzi atau money game?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p data-translate="faq-10-answer">Tidak. Profit berasal dari AI Trading, bukan dari dana member baru. Komisi referral hanya dibayar saat tim melakukan withdraw profit.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="final-cta">
+            <p data-translate="final-cta"><strong>GemHive bukan hanya platform investasi, tetapi mesin penghasil income yang bekerja otomatis 24 jam untuk Anda. Tidak perlu keahlian trading, cukup hubungkan wallet dan biarkan AI kami melakukan sisanya.</strong></p>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2.5rem;">
+            <a href="https://t.me/GemHiveAI" class="cta-button" data-translate="cta-button">Gabung Sekarang</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="https://t.me/GemHiveAI" class="social-link">
+                <i class="fab fa-telegram"></i>
+            </a>
+            <a href="https://twitter.com" class="social-link">
+                <i class="fab fa-twitter"></i>
+            </a>
+            <a href="https://bscscan.com/" class="contract-link">
+                <i class="fas fa-file-contract"></i>
+            </a>
+        </div>
+        
+        <p class="copyright">Copyright © 2025 GemHive</p>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const languageBtn = document.querySelector('.language-btn');
+        const languageDropdown = document.querySelector('.language-dropdown');
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const closeMenu = document.querySelector('.close-menu');
+        const overlay = document.querySelector('.overlay');
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        // Translation Data
+        const translations = {
+            en: {
+                // Header
+                "language-btn": "English",
+                
+                // Menu
+                "menu-home": "Home",
+                "menu-about": "About GemHive",
+                "menu-features": "Advantages",
+                "menu-plans": "ROI Plans",
+                "menu-ai": "AI Trading",
+                "menu-referral": "Referral",
+                "menu-milestone": "Milestone Bonus",
+                "menu-fee": "Fee & Security",
+                "menu-join": "How to Join",
+                "menu-faq": "FAQ",
+                
+                // Hero Section
+                "hero-title": "Let Your Money Work For You – Daily Profit Up To 2.4%",
+                "hero-text": "With advanced AI Trading & Smart Contract technology, GemHive turns your BNB into an automatic money-making machine 24 hours a day – no admin intervention, no drama, just continuous profit flow.",
+                "countdown-title": "GLOBAL LAUNCH",
+                "countdown-days": "Days",
+                "countdown-hours": "Hours",
+                "countdown-minutes": "Minutes",
+                "countdown-seconds": "Seconds",
+                "cta-button": "Join Now",
+                
+                // About Section
+                "about-title": "WHAT IS GEMHIVE",
+                "about-text-1": "GemHive is a modern DeFi ecosystem designed specifically for anyone who wants to enjoy passive income without hassle.",
+                "about-text-2": "Based on Artificial Intelligence and smart contracts on the BNB Smart Chain network, GemHive offers LITERAL profit every second — up to 2.4% per day — directly to your wallet.",
+                "about-text-3": "No trading experience needed. No blockchain expertise required. You just deposit BNB, choose a plan, and let our system work 24/7 for you.",
+                
+                // Features Section
+                "features-title": "GEMHIVE ADVANTAGES",
+                "feature-1-title": "Daily ROI up to 2.4%",
+                "feature-1-desc": "Higher than any staking or bank",
+                "feature-2-title": "AI Trading System",
+                "feature-2-desc": "Smart algorithms work all day to rotate capital",
+                "feature-3-title": "100% On-Chain Smart Contract",
+                "feature-3-desc": "Anti-manipulation, no admin",
+                "feature-4-title": "Minimum Capital 0.01 BNB",
+                "feature-4-desc": "Anyone can start",
+                "feature-5-title": "20 Level Referral",
+                "feature-5-desc": "Big commissions + unlimited flow",
+                "feature-6-title": "Manual Reinvest",
+                "feature-6-desc": "Can multiply profit without resetting lock time",
+                "feature-7-title": "Team Milestone Bonus",
+                "feature-7-desc": "Rewards up to 0.560 BNB just from team growth",
+                
+                // Plans Section
+                "plans-title": "GEMHIVE ROI PLANS",
+                "plans-col1": "Plan",
+                "plans-col2": "Daily ROI",
+                "plans-col3": "Duration",
+                
+                // AI Trading Section
+                "ai-title": "AI TRADING ENGINE",
+                "ai-text-1": "GemHive is not just staking. Your money is actually rotated by AI Trading. Our algorithm analyzes the crypto market 24 hours, performs automatic buy & sell, and the profits generated are distributed directly via smart contract.",
+                "ai-text-2": "Real results, no human error, no manual admin.",
+                
+                // Referral Section
+                "referral-title": "20 LEVEL REFERRAL – LAYERED BONUS",
+                "referral-text": "GemHive opens up opportunities for you to build a financial empire through networking.",
+                "referral-col1": "Level",
+                "referral-col2": "Commission",
+                "referral-note": "Important Note: You only get commissions when your team WITHDRAW profits. This means no fake bonuses, no deposit skim, only real profit sharing from AI trading results.",
+                
+                // Milestone Section
+                "milestone-title": "TEAM MILESTONE BONUS",
+                "milestone-col1": "Level",
+                "milestone-col2": "Criteria",
+                "milestone-col3": "Bonus",
+                
+                // Fee & Security Section
+                "fee-title": "FEE & SECURITY",
+                "fee-1-title": "11% deposit fee",
+                "fee-1-desc": "Allocated for development, AI servers, & branding",
+                "fee-2-title": "11% reinvest fee",
+                "fee-2-desc": "Keeps the algorithm active and sustainable",
+                "fee-3-title": "Permanent Smart Contract",
+                "fee-3-desc": "No owner, no manual control",
+                "fee-4-title": "Can be checked directly via BscScan",
+                "fee-4-desc": "Full on-chain transparency",
+                
+                // How to Join Section
+                "join-title": "HOW TO JOIN",
+                "join-1-title": "1. Connect Wallet",
+                "join-1-desc": "MetaMask / Trust Wallet",
+                "join-2-title": "2. Choose Plan & Deposit",
+                "join-2-desc": "Starting from 0.01 BNB",
+                "join-3-title": "3. Profit flows every day",
+                "join-3-desc": "Automatic 24/7",
+                "join-4-title": "4. Withdraw anytime",
+                "join-4-desc": "Withdraw capital after the lock period ends",
+                
+                // FAQ Section
+                "faq-title": "MAIN FAQ",
+                "faq-1-question": "What is GemHive?",
+                "faq-1-answer": "GemHive is an AI Trading platform based on smart contracts on the BNB Smart Chain network that provides automatic daily profits up to 2.4% per day. Everything runs automatically without admin.",
+                "faq-2-question": "Where does the daily profit come from?",
+                "faq-2-answer": "Profit comes from AI Trading activities in the crypto market that are managed automatically, as well as from a periodic reinvestment system in the smart contract.",
+                "faq-3-question": "Can capital be withdrawn before the plan duration ends?",
+                "faq-3-answer": "Yes, capital can be withdrawn before the lock period is over but will be subject to a penalty of 40% of the capital. The penalty cut is allocated for: 25% returned to TVL (Total Value Locked) and 15% for development, AI servers, and branding operations. If you want to withdraw capital without deduction, wait for the lock plan period to end according to the duration.",
+                "faq-4-question": "Can capital be withdrawn after the lock period ends?",
+                "faq-4-answer": "Yes. After the plan ends (7-180 days, depending on the plan), the capital can be withdrawn in full along with the total profit.",
+                "faq-5-question": "Can profits be claimed every day?",
+                "faq-5-answer": "Yes. Profit is calculated per second and can be claimed at any time, without having to wait for the plan period to end.",
+                "faq-6-question": "Where is my referral bonus paid from?",
+                "faq-6-answer": "Referral bonuses are given when your team withdraws profits. This means you get commissions from real results, not from downline deposits.",
+                "faq-7-question": "What is the minimum deposit?",
+                "faq-7-answer": "Minimum deposit is only 0.01 BNB - very affordable for beginners to serious investors.",
+                "faq-8-question": "Is this system safe and transparent?",
+                "faq-8-answer": "Yes. All funds and transactions are in permanent smart contracts and can be checked on BscScan. No admin can take investor funds.",
+                "faq-9-question": "Is this suitable for crypto beginners?",
+                "faq-9-answer": "Very suitable. All processes are automatic - just connect wallet, deposit, and let our AI system do the rest.",
+                "faq-10-question": "Is this a ponzi or money game?",
+                "faq-10-answer": "No. Profit comes from AI Trading, not from new member funds. Referral commissions are only paid when the team withdraws profits.",
+                
+                // Final CTA
+                "final-cta": "GemHive is not just an investment platform, but an income generating machine that works automatically 24 hours for you. No trading skills needed, just connect your wallet and let our AI do the rest."
+            },
+            id: {
+                // Indonesian (default) - all text remains as is
+            },
+            es: {
+                // Spanish translations would go here
+            },
+            fr: {
+                // French translations would go here
+            },
+            hi: {
+                // Hindi translations would go here
+            },
+            ur: {
+                // Urdu translations would go here
+            }
+        };
+
+        // Countdown Timer
+        function updateCountdown() {
+            const targetDate = new Date('September 5, 2025 00:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        // Language Selector
+        languageBtn.addEventListener('click', () => {
+            languageDropdown.classList.toggle('show');
+        });
+
+        document.querySelectorAll('.language-option').forEach(option => {
+            option.addEventListener('click', () => {
+                const lang = option.getAttribute('data-lang');
+                const flag = option.querySelector('img').src;
+                const text = option.querySelector('span').textContent;
+                
+                languageBtn.querySelector('img').src = flag;
+                languageBtn.querySelector('span').textContent = text;
+                
+                languageDropdown.classList.remove('show');
+                
+                // Change website language
+                changeLanguage(lang);
+            });
+        });
+
+        // Change Language Function
+        function changeLanguage(lang) {
+            // Update all elements with data-translate attribute
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = translations[lang][key];
+                    } else {
+                        element.textContent = translations[lang][key];
+                    }
+                }
+            });
+            
+            // Update language button text
+            if (translations[lang] && translations[lang]['language-btn']) {
+                languageBtn.querySelector('span').textContent = translations[lang]['language-btn'];
+            }
+            
+            // Store selected language in localStorage
+            localStorage.setItem('selectedLanguage', lang);
+        }
+
+        // Mobile Menu
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.add('show');
+            overlay.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('show');
+            overlay.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        });
+
+        overlay.addEventListener('click', () => {
+            mobileMenu.classList.remove('show');
+            overlay.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        });
+
+        // FAQ Accordion
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                answer.classList.toggle('show');
+                
+                const icon = question.querySelector('i');
+                if (answer.classList.contains('show')) {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                } else {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                }
+            });
+        });
+
+        // Smooth Scrolling for Menu Items
+        menuItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = item.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                mobileMenu.classList.remove('show');
+                overlay.classList.remove('show');
+                document.body.style.overflow = 'auto';
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Initialize Countdown
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Close language dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!languageBtn.contains(e.target) && !languageDropdown.contains(e.target)) {
+                languageDropdown.classList.remove('show');
+            }
+        });
+
+        // Load saved language preference
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLanguage = localStorage.getItem('selectedLanguage');
+            if (savedLanguage && translations[savedLanguage]) {
+                changeLanguage(savedLanguage);
+                
+                // Update language button to show selected language
+                const selectedOption = document.querySelector(`.language-option[data-lang="${savedLanguage}"]`);
+                if (selectedOption) {
+                    const flag = selectedOption.querySelector('img').src;
+                    const text = selectedOption.querySelector('span').textContent;
+                    
+                    languageBtn.querySelector('img').src = flag;
+                    languageBtn.querySelector('span').textContent = text;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
